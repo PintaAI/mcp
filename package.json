@@ -1,0 +1,46 @@
+{
+  "name": "mcp-http-proxy",
+  "version": "1.0.0",
+  "description": "HTTP/SSE proxy for MCP servers - exposes stdio MCP servers via Tailscale or tunneling",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "start:tailscale": "tailscale serve --bg --http 3000",
+    "tunnel:ngrok": "ngrok http 3000",
+    "tunnel:cloudflare": "cloudflared tunnel --url http://localhost:3000"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "http-proxy",
+    "sse",
+    "tailscale",
+    "browser-automation",
+    "remote-mcp"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "dependencies": {
+    "@browsermcp/mcp": "latest",
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "uuid": "^9.0.0",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/cors": "^2.8.17",
+    "@types/uuid": "^9.0.7",
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.0",
+    "tsx": "^4.7.0"
+  }
+}
